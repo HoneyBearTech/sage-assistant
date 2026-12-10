@@ -362,7 +362,7 @@ Recordings and their words are never written to disk or logged.
 | Lint and format | Biome 2.6.8 | One fast tool for both. |
 | Packaging | electron-builder 26.18.1 | Packs the app into an archive, sets the fuses and makes the one-click Windows installer (NSIS). A build tool only; nothing of it ships inside Sage. |
 | Hardening | @electron/fuses 2.1.3 | The fuse names for `src/main/fuses-config.ts`; electron-builder sets them in the packaged app. |
-| Speech engine | sherpa-onnx-node 2.0.1 (Apache-2.0) | Offline speech recognition, ready-built for Windows and Linux, with no install scripts. Sage's only run-time dependency, and its only native code. Loaded only in the speech helper. |
+| Speech engine | sherpa-onnx-node 2.0.3 (Apache-2.0) | Offline speech recognition, ready-built for Windows and Linux, with no install scripts. Sage's only run-time dependency, and its only native code. Loaded only in the speech helper. |
 | Speech model | Moonshine tiny, English (MIT) | Small and fast; downloaded once, after asking. |
 
 There are no vendor SDKs: all four brains, the runner client, the search and the speech file download use
@@ -381,7 +381,7 @@ replies use the window's built-in speech, with no package.
   **the Windows installer must be built on Windows**: `npm run dist:dir` on Linux makes a Windows app
   with the Linux engine, whose voice won't work. The app archive holds `dist/` (without source maps),
   `package.json` and the engine's JavaScript (`node_modules/sherpa-onnx-node`). The engine's native files
-  (`sherpa-onnx.node` and its libraries: four `.dll` files on Windows, about 23 MB) are kept **unpacked
+  (`sherpa-onnx.node` and its libraries: three `.dll` files on Windows, about 23 MB) are kept **unpacked
   next to the archive**, in `resources/app.asar.unpacked/node_modules/sherpa-onnx-<platform>-<arch>/`
   (`asarUnpack` in `electron-builder.json`), because the system can't load them from inside it. Unpacked
   files aren't covered by the archive's integrity check (see the assurance case, T6).

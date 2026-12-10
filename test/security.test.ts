@@ -309,7 +309,7 @@ test("nothing in the app sends telemetry or analytics", async () => {
 
 test("the speech engine is the one run-time dependency, kept out of the bundles, its native files unpacked", async () => {
   const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
-  assert.deepEqual(pkg.dependencies, { "sherpa-onnx-node": "2.0.1" }, "one dependency, exact version");
+  assert.deepEqual(pkg.dependencies, { "sherpa-onnx-node": "2.0.3" }, "one dependency, exact version");
   const build = await readFile(join(root, "scripts", "build.ts"), "utf8");
   assert.match(
     build,
