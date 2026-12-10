@@ -132,7 +132,7 @@ export async function removeModel(dataDir: string, model: SpeechModel): Promise<
 
 /**
  * The engine's settings for this model. The field names (`moonshine.encoder`,
- * `moonshine.mergedDecoder`) are the ones sherpa-onnx-node 2.0.1 reads for Moonshine's
+ * `moonshine.mergedDecoder`) are the ones sherpa-onnx-node 2.0.3 reads for Moonshine's
  * two-file (.ort) models.
  */
 export function moonshineConfig(dir: string) {

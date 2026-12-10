@@ -269,7 +269,7 @@ compromised build tool, is the risk here.
   downloads its runtime on first start, from its own release with the checksums shipped in the package.
 - **The build tools stay out of the app.** electron-builder and everything it brings are dev
   dependencies, used only to build. Sage has **one run-time dependency**, the speech engine
-  `sherpa-onnx-node` 2.0.1 (with the ready-built package for the PC, such as `sherpa-onnx-win-x64`), at
+  `sherpa-onnx-node` 2.0.3 (with the ready-built package for the PC, such as `sherpa-onnx-win-x64`), at
   an exact version, with no install scripts. zod is bundled into the bundles. So the app archive holds
   `dist/`, `package.json` and the engine's JavaScript, without source maps, and the engine's native files
   sit unpacked next to it (see T6). Renovate proposes the engine's packages together, in one pull
