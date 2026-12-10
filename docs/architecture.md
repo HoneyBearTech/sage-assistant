@@ -381,7 +381,7 @@ replies use the window's built-in speech, with no package.
   **the Windows installer must be built on Windows**: `npm run dist:dir` on Linux makes a Windows app
   with the Linux engine, whose voice won't work. The app archive holds `dist/` (without source maps),
   `package.json` and the engine's JavaScript (`node_modules/sherpa-onnx-node`). The engine's native files
-  (`sherpa-onnx.node` and its libraries: four `.dll` files on Windows, about 23 MB) are kept **unpacked
+  (`sherpa-onnx.node` and its libraries: three `.dll` files on Windows, about 23 MB) are kept **unpacked
   next to the archive**, in `resources/app.asar.unpacked/node_modules/sherpa-onnx-<platform>-<arch>/`
   (`asarUnpack` in `electron-builder.json`), because the system can't load them from inside it. Unpacked
   files aren't covered by the archive's integrity check (see the assurance case, T6).
