@@ -256,6 +256,11 @@ button {
     background-color 120ms ease;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 button:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
@@ -283,20 +288,15 @@ button.primary {
   );
 }
 
-button.primary:hover:not(:disabled) {
-  color: var(--accent-ink);
-  background: color-mix(in srgb, var(--accent) 88%, white);
-}
-
 /* The cut corners would clip an outline drawn outside, so the focus ring sits inside. */
 button.primary:focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: -5px;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
+button.primary:hover:not(:disabled) {
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 88%, white);
 }
 
 /* --- Fields --- */

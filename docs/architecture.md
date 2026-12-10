@@ -359,7 +359,7 @@ Recordings and their words are never written to disk or logged.
 | Validation | zod 4.6.7 | Every model reply, IPC payload, setting and stored file. |
 | Build | esbuild 0.28.2 | Bundles the main process and preload (CommonJS) and the window (one script). |
 | Tests | Node's `node:test` through tsx | No extra test framework; fake servers on `127.0.0.1` for the brains. |
-| Lint and format | Biome 2.6.8 | One fast tool for both. |
+| Lint and format | Biome 2.6.10 | One fast tool for both. |
 | Packaging | electron-builder 26.18.1 | Packs the app into an archive, sets the fuses and makes the one-click Windows installer (NSIS). A build tool only; nothing of it ships inside Sage. |
 | Hardening | @electron/fuses 2.1.3 | The fuse names for `src/main/fuses-config.ts`; electron-builder sets them in the packaged app. |
 | Speech engine | sherpa-onnx-node 2.0.1 (Apache-2.0) | Offline speech recognition, ready-built for Windows and Linux, with no install scripts. Sage's only run-time dependency, and its only native code. Loaded only in the speech helper. |

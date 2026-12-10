@@ -127,7 +127,7 @@ strike them through with a reason.
 ## Context
 
 - Owner: HoneyBearTech. Licence: MIT.
-- Node 24 for tooling; Electron 45.3.2; TypeScript strict; Biome 2.6.8; zod 4 for validation;
+- Node 24 for tooling; Electron 45.3.2; TypeScript strict; Biome 2.6.10; zod 4 for validation;
   sherpa-onnx-node 2.0.1 (the one run-time dependency) with the Moonshine tiny English model.
 - Sage's data lives in Electron's `userData` folder (`%APPDATA%\sage-assistant` on Windows,
   `~/.config/sage-assistant` on Linux).
