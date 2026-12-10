@@ -19,7 +19,8 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) and how the project is run
 
 What you need:
 
-- **Node.js 24** and npm. With `fnm`: `fnm use 24`.
+- **Node.js 24** (24.15 or later) and npm. With `fnm`: `fnm use 24`. The build tools need Node
+  `^24.15.0 || >=26.0.0` (`engines` in `package.json`); Node 25 doesn't work.
 - `git`.
 - The local model runner and a small model, only if you want to chat with the app you're running (see
   [docs/installing.md](docs/installing.md)). The tests don't need them.
@@ -151,14 +152,25 @@ compromised release:
 - After a Biome update, update the version in the `$schema` line of `biome.jsonc` and fix any new
   warnings.
 - Push those changes as a signed-off commit (`git commit -s`) on the same pull request.
-- `package.json` has two `overrides` entries that move the copies of `minimatch` asked for by
-  `app-builder-lib` and by `@electron/universal` to version 11.0.8, because of GHSA-g3hv-75wg-m249 and
-  because no electron-builder release takes the fixed `minimatch` yet. They are maintained by hand:
-  Renovate doesn't update them. Remove each entry on its own once its parent asks for `minimatch` 11.0.1
-  or later, and delete the `overrides` block when both qualify; then run `npm install` and check
-  `npm ls minimatch` and `npm audit`. If an electron-builder update changes the `minimatch` range a
-  parent asks for, the entry's key no longer matches and it silently stops applying, so after every
-  electron-builder update run `npm ls minimatch` and `npm audit`, and adjust or remove the entries.
+- `package.json` has four `overrides` entries for electron-builder's build tools, because no stable
+  electron-builder release takes the fixed versions yet. They are maintained by hand: Renovate doesn't
+  update them.
+  - Two move the copies of `minimatch` asked for by `app-builder-lib` and by `@electron/universal` to
+    11.0.8, because of GHSA-g3hv-75wg-m249. Remove each once its parent asks for `minimatch` 11.0.1 or
+    later.
+  - `tar@^7.5.7` under `app-builder-lib` moves `tar` to 8.1.4, because of the `tar` advisories published
+    from 2026-12-01 (GHSA-25mm-r35j-6hgm and others, all fixed by 8.0.2). Remove it once `app-builder-lib`
+    asks for `tar` 8.0.2 or later.
+  - `node-gyp@^12.2.0` under `@electron/rebuild` moves `node-gyp` to 13.2.0, the first release that works
+    with `tar` 8 (`node-gyp` 12 uses `tar`'s stream API, which `tar` 8 removed). Remove it once
+    `@electron/rebuild` asks for `node-gyp` 13.2.0 or later. `node-gyp` 13 is why the build needs Node
+    `^24.15.0 || >=26.0.0`.
+
+  Remove each entry on its own, and the `overrides` block only when every entry qualifies; then run
+  `npm install` and check `npm ls minimatch tar node-gyp` and `npm audit`. If an electron-builder update
+  changes a range an entry is keyed on, the key no longer matches and the entry silently stops applying,
+  so after every electron-builder update run `npm ls minimatch tar node-gyp` and `npm audit`, and adjust
+  or remove the entries.
 - A new Electron major version comes in its own pull request. CI can't open the window, so run the
   [Windows checklist](docs/windows-checklist.md) before merging.
 

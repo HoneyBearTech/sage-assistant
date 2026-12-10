@@ -77,6 +77,11 @@ later, and what Sage will not do.
       Done: no electron-builder release takes the fixed minimatch yet, so npm `overrides` entries move
       the two affected copies to minimatch 11.0.8; remove each when its parent asks for 11.0.1 or later
       (see CONTRIBUTING.md).
+- [x] **Fix the tar advisories** (GHSA-25mm-r35j-6hgm and others, from 2026-12-01) in electron-builder's
+      build tools, which made every pull request fail CI's `npm audit`.
+      Done: no stable electron-builder release takes `tar` 8 yet, so npm `overrides` entries move `tar` to
+      8.1.4 and `node-gyp` to 13.2.0; remove each when its parent asks for the fixed version (see
+      CONTRIBUTING.md). Building needs Node `^24.15.0 || >=26.0.0`.
 - [x] **Voice** (voice): hold Ctrl+Space or the Talk button to talk; offline speech recognition
       (sherpa-onnx with the Moonshine tiny English model, downloaded once after asking and checked by
       fingerprint); the words go into the message box to check before sending; spoken replies with the
