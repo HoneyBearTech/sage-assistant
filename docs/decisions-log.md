@@ -2,6 +2,25 @@
 
 Why past decisions were made, newest first.
 
+## 2026-12-10: Overrides for tar and node-gyp
+
+Job `tar-advisories`.
+
+**Decision.** Two more npm `overrides` entries, keyed on the ranges asked for: `tar@^7.5.7` under
+`app-builder-lib` to 8.1.4, and `node-gyp@^12.2.0` under `@electron/rebuild` to 13.2.0. `engines.node`
+becomes `^24.15.0 || >=26.0.0`.
+
+**Why.** From 2026-12-01, 22 advisories (21 high) affect `tar` 7.5.24, all fixed by 8.0.2, and CI's
+`npm audit --audit-level=high` failed every pull request. No stable electron-builder release takes `tar` 8.
+`app-builder-lib` calls `tar` only with `create()` and `extract({ file })`, which keep their form in `tar` 8.
+`node-gyp` 12 uses `tar`'s stream API, which `tar` 8 removed, so it moves to 13.2.0, the first release that
+asks for `tar` 8; it was a day old, and fixes for security advisories skip the 3-day wait. `node-gyp` 13
+needs Node `^24.15.0 || >=26.0.0`, hence the narrower `engines`; the packaged app runs on Electron's own Node.
+
+**Checked.** No new install script; every new package's integrity matches the registry; `npm ls --all` clean;
+`npm audit --audit-level=high` passes; `npm run verify` passes; a Windows x64 package built with an empty
+electron-builder cache extracts its downloads with `tar` 8 and unpacks the speech engine's native files.
+
 ## 2026-11-20: Renovate merges its own pull requests
 
 Job `renovate-automerge` (#31).

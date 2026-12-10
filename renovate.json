@@ -70,12 +70,12 @@
       ]
     },
     {
-      "description": "electron-builder brings electron-winstaller, whose install script package.json turns off under allowScripts. Not merged automatically: a person checks the allowScripts entry and the minimatch overrides first.",
+      "description": "electron-builder brings electron-winstaller, whose install script package.json turns off under allowScripts. Not merged automatically: a person checks the allowScripts entry and the overrides for minimatch, tar and node-gyp first.",
       "matchPackageNames": ["electron-builder"],
       "automerge": false,
       "prBodyNotes": [
         "electron-builder update: check whether the electron-winstaller version changed (npm install-scripts ls, or package-lock.json); if it did, inspect its install script and update the allowScripts entry in package.json (keep it false) in this pull request, in a signed-off commit (git commit -s).",
-        "Also check the minimatch overrides in package.json (see CONTRIBUTING.md, Reviewing a Renovate update)."
+        "Also check the minimatch, tar and node-gyp overrides in package.json (see CONTRIBUTING.md, Reviewing a Renovate update)."
       ]
     },
     {
