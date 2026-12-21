@@ -78,8 +78,7 @@ export const MAX_ASKING_TEXT = 4_000;
  * "closed": the box was answered (`allowed` is true only for Allow). `id` pairs the two.
  */
 export type AskingEvent =
-  | { id: string; state: "open"; text: string }
-  | { id: string; state: "closed"; allowed: boolean };
+  { id: string; state: "open"; text: string } | { id: string; state: "closed"; allowed: boolean };
 
 /**
  * Checks an asking event and copies only its known fields, or gives null. The preload passes the
@@ -213,8 +212,7 @@ export type DownloadResult =
 
 /** `needsDownload`: the speech file isn't there, so the window offers the download. */
 export type TranscribeResult =
-  | { ok: true; text: string }
-  | { ok: false; message: string; needsDownload?: true };
+  { ok: true; text: string } | { ok: false; message: string; needsDownload?: true };
 
 /** Sage's two local models, as the window names them; the main process maps them to model names. */
 export const MODEL_CHOICES = ["standard", "smaller"] as const;
@@ -269,9 +267,7 @@ export type CancelPullResult = "cancelled" | "too-late" | "idle";
 
 /** Opening the install guide. `address` is shown to copy when no browser opened. */
 export type GuideResult =
-  | { status: "opened" }
-  | { status: "declined" }
-  | { status: "failed"; message: string; address: string };
+  { status: "opened" } | { status: "declined" } | { status: "failed"; message: string; address: string };
 
 /**
  * Copy diagnostics: what the window asks for. The step and support code it is showing, and whether

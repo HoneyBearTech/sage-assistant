@@ -69,9 +69,7 @@ const RUNNER_VERSION = /^\d{1,6}(?:\.\d{1,6}){1,3}(?:[-+][0-9A-Za-z.-]{1,32})?$/
 export type ModelList = { ok: true; names: string[] } | { ok: false; reason: "unreachable" | "unreadable" };
 
 export type PullOutcome =
-  | { status: "done" }
-  | { status: "cancelled" }
-  | { status: "failed"; message: string };
+  { status: "done" } | { status: "cancelled" } | { status: "failed"; message: string };
 
 /** "unknown": the runner didn't say (an older version), so Sage carries on. */
 export type ToolSupport = "tools" | "no-tools" | "unknown";

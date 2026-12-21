@@ -50,9 +50,7 @@ export async function writeJsonAtomic(path: string, value: unknown): Promise<voi
 export type CorruptFileHandler = (movedTo: string) => void;
 
 export type ReadJsonResult<T> =
-  | { status: "ok"; value: T }
-  | { status: "missing" }
-  | { status: "invalid"; movedTo: string };
+  { status: "ok"; value: T } | { status: "missing" } | { status: "invalid"; movedTo: string };
 
 /**
  * Reads and validates a JSON file. A missing file is normal (first run). A file that isn't valid

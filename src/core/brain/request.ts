@@ -13,8 +13,7 @@ import {
  * one; they are only compared, never shown.
  */
 export type ServiceReply =
-  | { ok: true; body: unknown }
-  | { ok: false; message: string; status?: number; kinds?: Set<string> };
+  { ok: true; body: unknown } | { ok: false; message: string; status?: number; kinds?: Set<string> };
 
 /**
  * Sends one request to an online service and reads its JSON reply, within `timeoutMs` for the whole
