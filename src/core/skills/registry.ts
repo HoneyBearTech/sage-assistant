@@ -22,8 +22,7 @@ export interface SkillOutput {
  * only that.
  */
 export type Prepared<P = unknown> =
-  | { ok: true; summary: string; action?: P }
-  | { ok: false; message: string };
+  { ok: true; summary: string; action?: P } | { ok: false; message: string };
 
 export interface SkillDefinition<A, P = undefined> {
   name: string;

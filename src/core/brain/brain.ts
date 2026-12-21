@@ -38,8 +38,7 @@ export interface ToolSpec {
 }
 
 export type BrainReply =
-  | { ok: true; content: string; toolCalls: ToolCall[]; replay?: Replay }
-  | { ok: false; message: string };
+  { ok: true; content: string; toolCalls: ToolCall[]; replay?: Replay } | { ok: false; message: string };
 
 export interface ChatOptions {
   /**
