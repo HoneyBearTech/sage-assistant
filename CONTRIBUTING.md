@@ -156,11 +156,11 @@ compromised release:
   electron-builder release takes the fixed versions yet. They are maintained by hand: Renovate doesn't
   update them.
   - Two move the copies of `minimatch` asked for by `app-builder-lib` and by `@electron/universal` to
-    11.0.8, because of GHSA-g3hv-75wg-m249. Remove each once its parent asks for `minimatch` 11.0.1 or
-    later.
-  - `tar@^7.5.7` under `app-builder-lib` moves `tar` to 8.1.4, because of the `tar` advisories published
-    from 2026-12-01 (GHSA-25mm-r35j-6hgm and others, all fixed by 8.0.2). Remove it once `app-builder-lib`
-    asks for `tar` 8.0.2 or later.
+    11.0.31, because of GHSA-g3hv-75wg-m249 and the later advisories that affect 11.0.24 and older. Remove
+    each once its parent asks for `minimatch` 11.0.25 or later.
+  - `tar@^7.5.7` under `app-builder-lib` moves `tar` to 8.2.3, because of the `tar` advisories published
+    from 2026-12-01 (GHSA-25mm-r35j-6hgm, GHSA-2h56-6pjq-xv8m and others; 8.2.1 is still affected by one).
+    Remove it once `app-builder-lib` asks for `tar` 8.2.3 or later.
   - `node-gyp@^12.2.0` under `@electron/rebuild` moves `node-gyp` to 13.2.0, the first release that works
     with `tar` 8 (`node-gyp` 12 uses `tar`'s stream API, which `tar` 8 removed). Remove it once
     `@electron/rebuild` asks for `node-gyp` 13.2.0 or later. `node-gyp` 13 is why the build needs Node

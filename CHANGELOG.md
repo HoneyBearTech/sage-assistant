@@ -16,6 +16,10 @@ All notable changes to Sage are documented here. The format follows
   2026-12-01, 20 of them high). npm `overrides` entries move electron-builder's copy of `tar` to 8.1.4, and
   `node-gyp` to 13.2.0, the first release that works with `tar` 8. Nothing in the packaged app changes.
   Building Sage now needs Node `^24.15.0 || >=26.0.0`.
+- **The installer build tools use newer fixed versions of tar and minimatch.** Later advisories also affect
+  `tar` 8.1.4 and `minimatch` 11.0.8, so the `overrides` entries move to `tar`
+  8.2.3 and `minimatch` 11.0.31, and the lock file refresh updates `js-yaml`. Nothing in the packaged app
+  changes.
 - Web search now treats only duckduckgo.com and its own subdomains as DuckDuckGo, so a look-alike name is no longer taken for its redirect.
 
 ## [0.2.0] - 2026-11-16
